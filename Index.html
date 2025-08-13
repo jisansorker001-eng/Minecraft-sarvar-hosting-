@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jisan Play Hosting — Free Minecraft Server Hosting</title>
+<meta name="description" content="Jisan Play Hosting — simple, fast, DDoS-protected Minecraft server hosting. Start a free server in seconds." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f12;
+  --bg-soft: #10141a;
+  --card: #12161d;
+  --text: #e7f2e9;
+  --muted: #9fb2a5;
+  --brand: #25d366;
+  --brand-2: #2ecc71;
+  --accent: #a3ffb0;
+  --danger: #ff6b6b;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background: var(--bg); color: var(--text); font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { width: min(1200px, 92%); margin-inline: auto; }
+.btn { display:inline-flex; align-items:center; gap:.6rem; padding:.85rem 1.15rem; border-radius: 999px; border:1px solid transparent; font-weight:600; transition:.2s ease; cursor:pointer; }
+.btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b140c; box-shadow: 0 8px 20px rgba(46, 204, 113,.25); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: transparent; border-color: #1f2b23; color: var(--text); }
+.btn-ghost:hover { background: #111a14; }
+.badge { padding:.35rem .7rem; border-radius:999px; font-size:.8rem; color:#0b140c; background: linear-gradient(135deg, #d1ffe0, #a3ffb0); font-weight:700; letter-spacing:.3px; }
+.nav { position: sticky; top:0; z-index: 50; backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(16,22,25,.8), rgba(16,22,25,.35)); border-bottom: 1px solid rgba(255,255,255,.06); }
+.nav-inner { display:flex; align-items:center; justify-content:space-between; padding:.85rem 0; }
+.brand { display:flex; align-items:center; gap:.8rem; font-weight:800; letter-spacing:.5px; }
+.brand span { font-family: 'VT323', monospace; font-size: 1.9rem; letter-spacing: .8px; }
+.nav-links { display:flex; align-items:center; gap:1rem; }
+.nav-links a { opacity:.9; padding:.5rem .8rem; border-radius: 10px; }
+.nav-links a:hover { background:#121a14; }
+.mobile-toggle { display:none; }
+.hero { position: relative; padding: 5rem 0 3rem; overflow: hidden; }
+.grid { display:grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items:center; }
+.title { font-size: clamp(2.2rem, 2.6rem + 1.5vw, 4rem); line-height: 1.1; font-weight:800; margin:0 0 1rem; letter-spacing:.3px; }
+.subtitle { color: var(--muted); margin: 0 0 1.25rem; font-size:1.05rem; }
+.hero-card { background: radial-gradient(1200px 600px at -10% -20%, rgba(46,204,113,.25), transparent 40%), var(--card); border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); padding:1.2rem; box-shadow: var(--shadow); }
+.hero-cta { display:flex; gap:.8rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.features { padding: 2rem 0 1rem; }
+.cards { display:grid; grid-template-columns: repeat(4, 1fr); gap:1.1rem; }
+.card { background: var(--card); border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); padding:1.1rem; box-shadow: var(--shadow); }
+.card h3 { margin:.2rem 0 .4rem; font-size:1.05rem; }
+.card p { color: var(--muted); font-size:.95rem; }
+.pricing { padding: 3rem 0; }
+.pricing-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:1.2rem; }
+.price-card { position:relative; background: linear-gradient(180deg, #12161d, #0f1319); border:1px solid rgba(255,255,255,.07); border-radius: var(--radius); padding:1.4rem; box-shadow: var(--shadow); }
+.price-card.best::after { content:"POPULAR"; position:absolute; top:12px; right:12px; background: linear-gradient(135deg, #d1ffe0, #a3ffb0); color:#0b140c; font-weight:800; font-size:.7rem; padding:.35rem .55rem; border-radius:999px; letter-spacing:.5px; }
+.price h4 { margin:.2rem 0; font-size:1.2rem; }
+.price .amount { font-size:2rem; font-weight:800; margin:.3rem 0; }
+.price small { color: var(--muted); }
+.features-list { margin:1rem 0; display:flex; flex-direction:column; gap:.55rem; }
+.features-list li { display:flex; align-items:center; gap:.5rem; }
+.dot { width:8px; height:8px; border-radius:999px; background: var(--brand); box-shadow:0 0 14px rgba(46,204,113,.6); }
+.faq { padding: 2rem 0 4rem; }
+.faq-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.faq-item { background: var(--card); border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); padding:1rem 1.2rem; }
+.faq-item h5 { margin:.2rem 0 .4rem; font-size:1.05rem; }
+.faq-item p { color: var(--muted); }
+footer { border-top:1px solid rgba(255,255,255,.06); background: #0c1116; padding: 1.6rem 0; color: var(--muted); }
+.footer-grid { display:grid; grid-template-columns: 1fr auto; align-items:center; gap:1rem; }
+.blocks { position:absolute; inset:0; pointer-events:none; opacity:.06; background-image: linear-gradient(#97e6a9 1px, transparent 1px), linear-gradient(90deg, #97e6a9 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(600px 280px at 0% -20%, black, transparent 70%); }
+@media (max-width: 980px) {
+  .grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .nav-links { display:none; }
+  .mobile-toggle { display:block; background:transparent; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:.5rem .7rem; cursor:pointer; }
+  .mobile-menu { display:none; }
+  .mobile-menu.open { display:block; padding: .6rem 0 1rem; }
+  .mobile-menu a { display:block; padding:.6rem 0; opacity:.9; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1i-165r7t93DIJIyodSHNAbHX3ESgBBea85awGKc1tBPUieExKi0XxoqD&s=10" height="25" alt="Minecraft Alex Head">
+      <span>Jisan Play Hosting</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-ghost" href="#panel">Panel</a>
+      <a class="btn btn-primary" href="#get-started">Get Started</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+  </div>
+  <div class="container mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#panel">Panel</a>
+    <a href="#get-started">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+<div class="blocks"></div>
+<div class="container grid">
+  <div>
+    <span class="badge">Free to Start • DDoS Protected • Docker Powered</span>
+    <h1 class="title">Spin up your Minecraft server in minutes.</h1>
+    <p class="subtitle">With <strong>Jisan Play Hosting</strong>, launch Paper, Purpur, or Vanilla servers on fast NVMe nodes. Simple panel, safe isolation, and backups built-in.</p>
+    <div class="hero-cta" id="get-started">
+      <a class="btn btn-primary" href="#pricing">Start Free Server</a>
+      <a class="btn btn-ghost" href="#features">See Features</a>
+    </div>
+    <p class="subtitle" style="margin-top:.8rem">No credit card required for the Free plan.</p>
+  </div>
+  <div>
+    <div class="hero-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6EHmn0RTiTgN_bSUAZBeihqhJOxuzoje2oA&usqp=CAU" alt="Minecraft landscape" style="border-radius:12px; border:1px solid rgba(255,255,255,.08);" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:.8rem;">
+        <div class="card" style="padding:.7rem;">
+          <div style="display:flex; align-items:center; gap:.5rem;">
+            <div class="dot"></div>
+            <strong>Paper 1.20+</strong>
+          </div>
+          <small class="subtitle">Optimized performance</small>
+        </div>
+        <div class="card" style="padding:.7rem;">
+          <div style="display:flex; align-items:center; gap:.5rem;">
+            <div class="dot"></div>
+            <strong>Backups</strong>
+          </div>
+          <small class="subtitle">Automated snapshots</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+<div class="container">
+  <h2 style="margin:0 0 1rem; font-size:1.8rem;">Features that matter</h2>
+  <p class="subtitle" style="margin-bottom:1.2rem;">Everything you need to run a stable Minecraft server — and nothing you don't.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>One‑click JAR selector</h3>
+      <p>Switch between Vanilla, Paper, Purpur, or Fabric/Forge (optional). Choose Java 17/21 easily.</p>
+    </div>
+    <div class="card">
+      <h3>DDoS Protection</h3>
+      <p>Network-level mitigation for common attacks to keep your worlds reachable.</p>
+    </div>
+    <div class="card">
+      <h3>SFTP Access</h3>
+      <p>Upload plugins, worlds, and configs securely using your favorite client.</p>
+    </div>
+    <div class="card">
+      <h3>Backups</h3>
+      <p>Automated snapshots with restore points so you can roll back safely.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+<div class="container">
+  <h2 style="margin:0 0 1rem; font-size:1.8rem;">Simple pricing</h2>
+  <p class="subtitle" style="margin-bottom:1.2rem;">Start free, upgrade as your community grows.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price">
+        <h4>Free</h4>
+        <div class="amount">৳0</div>
+        <small>Queue-based start • Limited uptime</small>
+      </div>
+      <ul class="features-list">
+        <li><span class="dot"></span><span>1 GB RAM • 1 vCPU share</span></li>
+        <li><span class="dot"></span><span>10 GB NVMe storage</span></li>
+        <li><span class="dot"></span><span>Paper/Vanilla ready</span></li>
+      </ul>
+      <a class="btn btn-primary" href="#">Create Free Server</a>
+    </div>
+    <div class="price-card best">
+      <div class="price">
+        <h4>Starter</h4>
+        <div class="amount">৳299<span style="font-size:.9rem; font-weight:600; color:var(--muted);">/mo</span></div>
+        <small>Always‑on • Priority CPU</small>
+      </div>
+      <ul class="features-list">
+        <li><span class="dot"></span><span>3 GB RAM • 2 vCPU</span></li>
+        <li><span class="dot"></span><span>20 GB NVMe storage</span></li>
+        <li><span class="dot"></span><span>Daily backups</span></li>
+      </ul>
+      <a class="btn btn-primary" href="#">Get Starter</a>
+    </div>
+    <div class="price-card">
+      <div class="price">
+        <h4>Pro</h4>
+        <div class="amount">৳799<span style="font-size:.9rem; font-weight:600; color:var(--muted);">/mo</span></div>
+        <small>High‑performance for larger worlds</small>
+      </div>
+      <ul class="features-list">
+        <li><span class="dot"></span><span>6 GB RAM • 3 vCPU</span></li>
+        <li><span class="dot"></span><span>40 GB NVMe storage</span></li>
+        <li><span class="dot"></span><span>Hourly backups</span></li>
+      </ul>
+      <a class="btn btn-primary" href="#">Go Pro</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+<div class="container">
+<h2 style="margin:0 0 1rem; font-size:1.8rem;">Frequently asked questions</h2>
+<div class="faq-grid">
+  <div class="faq-item">
+    <h5>i this website crator please LIKE and SUBCRIBE my youtube channel ?</h5>
+    <a class="btn btn-primary" href="https://youtube.com/@gwjisanmafia?si=acisul0IcJKkw214" target="_blank">SUBSCRIBE</a>
+  </div>
+  <div class="faq-item">
+    <h5>What versions are supported?</h5>
+    <p>Latest Java editions of Vanilla and Paper/Purpur. Modded (Forge/Fabric) is planned.</p>
+  </div>
+  <div class="faq-item">
+    <h5>Can I upload my world?</h5>
+    <p>Yes, use SFTP to upload worlds, plugins, and configs securely.</p>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container footer-grid">
+  <span>© 2025 Jisan Play Hosting. All rights reserved.</span>
+  <a href="#get-started" class="btn btn-primary">Get Started</a>
+</div>
+</footer>
+
+<script>
+const toggle = document.getElementById('mobileToggle');
+const menu = document.getElementById('mobileMenu');
+
+toggle.addEventListener('click', () => {
+  menu.classList.toggle('open');
+});
+</script>
+
+</body>
+</html>
